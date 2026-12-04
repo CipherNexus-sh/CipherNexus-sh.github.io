@@ -298,18 +298,43 @@
         @keyframes cardCyberIntro {
             0% {
                 opacity: 0;
-                transform: perspective(1000px) translateY(55px) rotateX(24deg) scale(0.86);
-                filter: blur(6px) brightness(1.6);
+                transform: perspective(1200px)
+                    translate3d(var(--start-x, -85vw), var(--start-y, -35vh), 220px)
+                    rotateX(var(--start-rx, 26deg))
+                    rotateY(var(--start-ry, -24deg))
+                    rotateZ(var(--start-rz, -18deg))
+                    scale(1.22);
+                filter: brightness(1.4);
             }
-            65% {
+            72% {
                 opacity: 1;
-                transform: perspective(1000px) translateY(-6px) rotateX(-3deg) scale(1.02);
-                filter: blur(0px) brightness(1.15);
+                transform: perspective(1200px)
+                    translate3d(0, 8px, 10px)
+                    rotateX(-3deg)
+                    rotateY(2deg)
+                    rotateZ(calc(var(--start-rz, 0deg) * -0.08))
+                    scale(0.98);
+                filter: brightness(1.1);
+            }
+            88% {
+                opacity: 1;
+                transform: perspective(1200px)
+                    translate3d(0, -3px, 0)
+                    rotateX(1deg)
+                    rotateY(0deg)
+                    rotateZ(0deg)
+                    scale(1.01);
+                filter: brightness(1.02);
             }
             100% {
                 opacity: 1;
-                transform: perspective(1000px) translateY(0) rotateX(0deg) scale(1);
-                filter: blur(0px) brightness(1);
+                transform: perspective(1200px)
+                    translate3d(0, 0, 0)
+                    rotateX(0deg)
+                    rotateY(0deg)
+                    rotateZ(0deg)
+                    scale(1);
+                filter: brightness(1);
             }
         }
 
@@ -338,7 +363,7 @@
             transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
             border: 1px solid rgba(0, 255, 255, 0.2);
             animation:
-                cardCyberIntro 0.85s cubic-bezier(0.16, 1, 0.3, 1) var(--intro-delay, 0s) both,
+                cardCyberIntro 1.05s cubic-bezier(0.22, 1, 0.36, 1) var(--intro-delay, 0s) both,
                 cyberPulse 4.5s ease-in-out var(--pulse-delay, 0s) infinite;
         }
 
@@ -1196,15 +1221,31 @@
             setTimeout(() => alert("If PDF not found, email me directly for resume."), 500);
         });
         
-        // Staggered 3D intro wave for ALL cards on first page load
+        // Staggered paper-fly-and-fall intro from different sides for ALL cards
+        const paperOrigins = [
+            { x: '-105vw', y: '-35vh', rx: '28deg',  ry: '-26deg', rz: '-22deg' },
+            { x: '105vw',  y: '-25vh', rx: '22deg',  ry: '28deg',  rz: '20deg'  },
+            { x: '-75vw',  y: '40vh',  rx: '-24deg', ry: '-20deg', rz: '16deg'  },
+            { x: '80vw',   y: '35vh',  rx: '-20deg', ry: '24deg',  rz: '-18deg' },
+            { x: '-45vw',  y: '-55vh', rx: '32deg',  ry: '-14deg', rz: '-14deg' },
+            { x: '45vw',   y: '-50vh', rx: '30deg',  ry: '16deg',  rz: '15deg'  }
+        ];
         const cards = document.querySelectorAll('.skill-card, .project-card');
+        cards.forEach((card, i) => {
+            const origin = paperOrigins[i % paperOrigins.length];
+            card.style.setProperty('--start-x', origin.x);
+            card.style.setProperty('--start-y', origin.y);
+            card.style.setProperty('--start-rx', origin.rx);
+            card.style.setProperty('--start-ry', origin.ry);
+            card.style.setProperty('--start-rz', origin.rz);
+        });
         document.querySelectorAll('.skill-card').forEach((card, i) => {
-            card.style.setProperty('--intro-delay', `${0.15 + i * 0.1}s`);
-            card.style.setProperty('--pulse-delay', `${1.0 + i * 0.4}s`);
+            card.style.setProperty('--intro-delay', `${0.15 + i * 0.12}s`);
+            card.style.setProperty('--pulse-delay', `${1.2 + i * 0.4}s`);
         });
         document.querySelectorAll('.project-card').forEach((card, i) => {
-            card.style.setProperty('--intro-delay', `${0.35 + i * 0.07}s`);
-            card.style.setProperty('--pulse-delay', `${1.2 + (i % 4) * 0.6}s`);
+            card.style.setProperty('--intro-delay', `${0.4 + i * 0.09}s`);
+            card.style.setProperty('--pulse-delay', `${1.5 + (i % 4) * 0.6}s`);
         });
 
         // Card hover & 3D tilt effects (throttled for smooth 60fps)
