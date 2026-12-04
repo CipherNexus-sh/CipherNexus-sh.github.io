@@ -97,9 +97,70 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: radial-gradient(circle at 20% 30%, rgba(5, 5, 20, 0.7), rgba(0,0,0,0.85));
+            background: radial-gradient(circle at 20% 30%, rgba(5, 5, 20, 0.55), rgba(0,0,0,0.78));
             z-index: -1;
             pointer-events: none;
+        }
+
+        .cyber-scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                to bottom,
+                rgba(0, 255, 255, 0.015) 0px,
+                rgba(0, 255, 255, 0.015) 1px,
+                transparent 1px,
+                transparent 4px
+            );
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .cyber-beam {
+            position: fixed;
+            top: -120px;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(to bottom, transparent, rgba(0, 255, 255, 0.07), transparent);
+            z-index: -1;
+            pointer-events: none;
+            animation: scanBeam 7s linear infinite;
+        }
+
+        @keyframes scanBeam {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(120vh); }
+        }
+
+        @keyframes cyberPulse {
+            0%, 100% {
+                border-color: rgba(0, 255, 255, 0.22);
+                box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 8px rgba(0, 255, 255, 0.08);
+            }
+            50% {
+                border-color: rgba(0, 255, 255, 0.55);
+                box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5), 0 0 22px rgba(0, 255, 255, 0.25), 0 0 10px rgba(255, 0, 255, 0.14);
+            }
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0px) scale(1); filter: drop-shadow(0 0 6px rgba(0, 255, 255, 0.45)); }
+            50% { transform: translateY(-6px) scale(1.06); filter: drop-shadow(0 0 14px rgba(0, 255, 255, 0.85)); }
+        }
+
+        @keyframes heroFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
 
         h1, h2, h3 {
@@ -121,8 +182,10 @@
             left: 0;
             width: 65%;
             height: 3px;
-            background: linear-gradient(90deg, #0ff, #f0f);
+            background: linear-gradient(90deg, #0ff, #f0f, #0ff);
+            background-size: 200% 100%;
             border-radius: 3px;
+            animation: gradientFlow 3s ease infinite;
         }
 
         .container {
@@ -239,6 +302,32 @@
             padding: 28px 20px;
             transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
             border: 1px solid rgba(0, 255, 255, 0.2);
+            animation: cyberPulse 4.5s ease-in-out infinite;
+        }
+
+        .skill-card:nth-child(2n), .project-card:nth-child(2n) {
+            animation-delay: 1.2s;
+        }
+
+        .skill-card:nth-child(3n), .project-card:nth-child(3n) {
+            animation-delay: 2.4s;
+        }
+
+        .skill-icon, .project-card > i {
+            display: inline-block;
+            animation: iconFloat 3.6s ease-in-out infinite;
+        }
+
+        .hero-core-panel {
+            flex: 0.4;
+            min-width: 180px;
+            text-align: center;
+            padding: 26px 20px;
+            animation: heroFloat 4.2s ease-in-out infinite, cyberPulse 4s ease-in-out infinite;
+        }
+
+        .hero-core-panel i {
+            animation: iconFloat 3s ease-in-out infinite;
         }
 
         .project-card {
@@ -544,6 +633,8 @@
 
     <canvas id="bg-canvas"></canvas>
     <div class="ambient-overlay"></div>
+    <div class="cyber-scanline"></div>
+    <div class="cyber-beam"></div>
     <div class="shape-tag" id="shapeTag">🌀 LOADING SHAPE...</div>
 
     <div class="container">
@@ -575,7 +666,7 @@
                     <a href="mailto:amal51925192@gmail.com"><i class="fas fa-envelope"></i></a>
                 </div>
             </div>
-            <div style="flex:0.4; min-width: 180px; text-align:center;" class="glass-panel" style="padding:20px;">
+            <div class="glass-panel hero-core-panel">
                 <i class="fas fa-code" style="font-size: 130px; color: #0ff; filter: drop-shadow(0 0 12px cyan);"></i>
                 <p style="margin-top: 12px;">[ PYTHON · BASH · NET ]</p>
             </div>
@@ -819,60 +910,227 @@
         
         const canvas = document.getElementById('bg-canvas');
         const scene = new THREE.Scene();
-        scene.background = new THREE.Color(0x050510);
-        scene.fog = new THREE.FogExp2(0x050510, 0.008);
-        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
-        camera.position.set(0, 2, 12);
-        const renderer = new THREE.WebGLRenderer({ canvas, alpha: false });
+        scene.background = new THREE.Color(0x04040c);
+        scene.fog = new THREE.FogExp2(0x04040c, 0.018);
+        const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(0, 2.2, 13);
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: false, antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         renderer.setSize(window.innerWidth, window.innerHeight);
-        
-        const ambientLight = new THREE.AmbientLight(0x111122);
+
+        const ambientLight = new THREE.AmbientLight(0x181833, 1.2);
         scene.add(ambientLight);
-        const pointLight = new THREE.PointLight(0x00aaff, 0.8);
-        pointLight.position.set(3, 5, 4);
+        const pointLight = new THREE.PointLight(0x00ffff, 1.6, 50);
+        pointLight.position.set(4, 5, 5);
         scene.add(pointLight);
-        const backLight = new THREE.PointLight(0xff44ff, 0.5);
-        backLight.position.set(-2, 1, -5);
+        const backLight = new THREE.PointLight(0xff22ff, 1.3, 50);
+        backLight.position.set(-4, 2, -5);
         scene.add(backLight);
-        
+        const coreLight = new THREE.PointLight(0x0088ff, 1.2, 25);
+        coreLight.position.set(0, 0, 2);
+        scene.add(coreLight);
+
+        // Central core + wireframe aura
+        const coreGroup = new THREE.Group();
+        scene.add(coreGroup);
+
         const geom = selected.create();
-        const mat = new THREE.MeshStandardMaterial({ color: selected.color, emissive: selected.emissive, roughness: 0.3, metalness: 0.7 });
+        const mat = new THREE.MeshStandardMaterial({ color: selected.color, emissive: selected.emissive, roughness: 0.25, metalness: 0.8 });
         const primaryMesh = new THREE.Mesh(geom, mat);
-        scene.add(primaryMesh);
-        
-        const wireframeGeo = new THREE.IcosahedronGeometry(1.9, 0);
-        const wireMat = new THREE.MeshBasicMaterial({ color: 0x00ccff, wireframe: true, transparent: true, opacity: 0.2 });
+        coreGroup.add(primaryMesh);
+
+        const wireframeGeo = new THREE.IcosahedronGeometry(2.15, 1);
+        const wireMat = new THREE.MeshBasicMaterial({ color: 0x00ddff, wireframe: true, transparent: true, opacity: 0.22 });
         const wireSphere = new THREE.Mesh(wireframeGeo, wireMat);
-        scene.add(wireSphere);
-        
-        const particlesCount = 1400;
-        const positions = new Float32Array(particlesCount * 3);
-        for (let i = 0; i < particlesCount; i++) {
-            positions[i*3] = (Math.random() - 0.5) * 200;
-            positions[i*3+1] = (Math.random() - 0.5) * 100;
-            positions[i*3+2] = (Math.random() - 0.5) * 80 - 40;
+        coreGroup.add(wireSphere);
+
+        // Holographic orbital rings around core
+        const orbitalRings = [];
+        const ringConfigs = [
+            { radius: 2.7, tube: 0.018, color: 0x00ffff, tiltX: Math.PI / 3, tiltZ: 0.2, speedX: 0.45, speedY: 0.3 },
+            { radius: 3.3, tube: 0.015, color: 0xff00ff, tiltX: -Math.PI / 4, tiltZ: -0.5, speedX: -0.3, speedY: 0.5 },
+            { radius: 3.9, tube: 0.012, color: 0x44aaff, tiltX: Math.PI / 6, tiltZ: 0.9, speedX: 0.2, speedY: -0.4 }
+        ];
+        ringConfigs.forEach(cfg => {
+            const rGeo = new THREE.TorusGeometry(cfg.radius, cfg.tube, 12, 96);
+            const rMat = new THREE.MeshBasicMaterial({ color: cfg.color, transparent: true, opacity: 0.55 });
+            const ring = new THREE.Mesh(rGeo, rMat);
+            ring.rotation.set(cfg.tiltX, 0, cfg.tiltZ);
+            coreGroup.add(ring);
+            orbitalRings.push({ mesh: ring, speedX: cfg.speedX, speedY: cfg.speedY });
+        });
+
+        // Orbiting cyber satellite nodes + connecting beams
+        const satellites = [];
+        const satGeo = new THREE.OctahedronGeometry(0.14, 0);
+        for (let i = 0; i < 8; i++) {
+            const sMat = new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0x00ffff : 0xff44ff });
+            const sat = new THREE.Mesh(satGeo, sMat);
+            scene.add(sat);
+            satellites.push({
+                mesh: sat,
+                radius: 3.4 + (i % 3) * 0.9,
+                speed: 0.45 + (i % 4) * 0.16,
+                offset: (i / 8) * Math.PI * 2,
+                yAmp: 0.8 + (i % 3) * 0.4
+            });
+        }
+
+        const beamGeo = new THREE.BufferGeometry();
+        const beamPositions = new Float32Array(satellites.length * 2 * 3);
+        beamGeo.setAttribute('position', new THREE.BufferAttribute(beamPositions, 3));
+        const beamMat = new THREE.LineBasicMaterial({ color: 0x00ffff, transparent: true, opacity: 0.25 });
+        const beamLines = new THREE.LineSegments(beamGeo, beamMat);
+        scene.add(beamLines);
+
+        // Floating 3D cyber monoliths / cubes in surrounding space
+        const monoliths = [];
+        const monoCubeGeo = new THREE.BoxGeometry(1, 1, 1);
+        const monoOctGeo = new THREE.OctahedronGeometry(0.7, 0);
+        for (let i = 0; i < 18; i++) {
+            const angle = (i / 18) * Math.PI * 2;
+            const dist = 10 + (i % 4) * 4.5;
+            const isCube = i % 2 === 0;
+            const mMat = new THREE.MeshBasicMaterial({
+                color: i % 3 === 0 ? 0xff33cc : 0x00eeff,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.28
+            });
+            const mMesh = new THREE.Mesh(isCube ? monoCubeGeo : monoOctGeo, mMat);
+            const baseY = (Math.random() - 0.5) * 9;
+            const scale = isCube ? (0.6 + (i % 3) * 0.5) : (0.7 + (i % 3) * 0.35);
+            mMesh.scale.set(scale, isCube ? scale * 2.2 : scale, scale);
+            mMesh.position.set(Math.cos(angle) * dist, baseY, Math.sin(angle) * dist - 6);
+            scene.add(mMesh);
+            monoliths.push({
+                mesh: mMesh,
+                baseY,
+                bobSpeed: 0.6 + (i % 5) * 0.2,
+                rotSpeed: 0.25 + (i % 4) * 0.12,
+                phase: i * 0.7
+            });
+        }
+
+        // Streaming depth cyber particles (cyan & magenta starfield)
+        const streamCount = 2200;
+        const streamPos = new Float32Array(streamCount * 3);
+        const streamColors = new Float32Array(streamCount * 3);
+        for (let i = 0; i < streamCount; i++) {
+            streamPos[i * 3] = (Math.random() - 0.5) * 90;
+            streamPos[i * 3 + 1] = (Math.random() - 0.5) * 55;
+            streamPos[i * 3 + 2] = (Math.random() - 0.5) * 110 - 20;
+            const isCyan = i % 3 !== 0;
+            streamColors[i * 3] = isCyan ? 0.1 : 1.0;
+            streamColors[i * 3 + 1] = isCyan ? 0.95 : 0.25;
+            streamColors[i * 3 + 2] = 1.0;
         }
         const particleGeo = new THREE.BufferGeometry();
-        particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-        const particlesMesh = new THREE.Points(particleGeo, new THREE.PointsMaterial({ color: 0x44aaff, size: 0.1, blending: THREE.AdditiveBlending }));
+        particleGeo.setAttribute('position', new THREE.BufferAttribute(streamPos, 3));
+        particleGeo.setAttribute('color', new THREE.BufferAttribute(streamColors, 3));
+        const particlesMesh = new THREE.Points(
+            particleGeo,
+            new THREE.PointsMaterial({ size: 0.13, vertexColors: true, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending })
+        );
         scene.add(particlesMesh);
-        
-        const gridHelper = new THREE.GridHelper(30, 40, 0x0ff, 0x3366aa);
-        gridHelper.position.y = -2.5;
-        gridHelper.material.opacity = 0.35;
-        scene.add(gridHelper);
-        
+
+        // Dual infinite-scroll cyber grids (floor + ceiling)
+        const floorGrid1 = new THREE.GridHelper(60, 48, 0x00ffff, 0x1a3366);
+        floorGrid1.position.set(0, -3.2, 0);
+        floorGrid1.material.transparent = true;
+        floorGrid1.material.opacity = 0.35;
+        scene.add(floorGrid1);
+
+        const floorGrid2 = new THREE.GridHelper(60, 48, 0x00ffff, 0x1a3366);
+        floorGrid2.position.set(0, -3.2, -60);
+        floorGrid2.material.transparent = true;
+        floorGrid2.material.opacity = 0.35;
+        scene.add(floorGrid2);
+
+        const ceilGrid1 = new THREE.GridHelper(60, 36, 0xff00ff, 0x2a1444);
+        ceilGrid1.position.set(0, 9.5, 0);
+        ceilGrid1.material.transparent = true;
+        ceilGrid1.material.opacity = 0.16;
+        scene.add(ceilGrid1);
+
+        const ceilGrid2 = new THREE.GridHelper(60, 36, 0xff00ff, 0x2a1444);
+        ceilGrid2.position.set(0, 9.5, -60);
+        ceilGrid2.material.transparent = true;
+        ceilGrid2.material.opacity = 0.16;
+        scene.add(ceilGrid2);
+
         let time = 0;
         function animate() {
             requestAnimationFrame(animate);
-            time += 0.008;
-            primaryMesh.rotation.x = time * 0.5;
-            primaryMesh.rotation.y = time * 0.7;
-            wireSphere.rotation.x = time * 0.2;
-            wireSphere.rotation.y = time * 0.3;
-            particlesMesh.rotation.y = time * 0.02;
-            camera.position.x += (0 - camera.position.x) * 0.03;
-            camera.lookAt(0, 0.5, 0);
+            time += 0.01;
+
+            // Core & wireframe continuous rotation + breathing pulse
+            primaryMesh.rotation.x = time * 0.55;
+            primaryMesh.rotation.y = time * 0.8;
+            const pulse = 1 + Math.sin(time * 2.2) * 0.04;
+            primaryMesh.scale.set(pulse, pulse, pulse);
+
+            wireSphere.rotation.x = -time * 0.22;
+            wireSphere.rotation.y = time * 0.35;
+
+            // Holographic rings
+            orbitalRings.forEach(r => {
+                r.mesh.rotation.x += r.speedX * 0.012;
+                r.mesh.rotation.y += r.speedY * 0.012;
+            });
+
+            // Orbiting satellites & neural beams to core
+            const bAttr = beamGeo.attributes.position;
+            satellites.forEach((sat, i) => {
+                const a = time * sat.speed + sat.offset;
+                const sx = Math.cos(a) * sat.radius;
+                const sy = Math.sin(a * 1.3) * sat.yAmp;
+                const sz = Math.sin(a) * sat.radius;
+                sat.mesh.position.set(sx, sy, sz);
+                sat.mesh.rotation.x = time * 2;
+                sat.mesh.rotation.y = time * 2.5;
+
+                bAttr.setXYZ(i * 2, sx, sy, sz);
+                bAttr.setXYZ(i * 2 + 1, 0, 0, 0);
+            });
+            bAttr.needsUpdate = true;
+
+            // Floating cyber monoliths
+            monoliths.forEach(m => {
+                m.mesh.rotation.y += m.rotSpeed * 0.012;
+                m.mesh.rotation.x += m.rotSpeed * 0.006;
+                m.mesh.position.y = m.baseY + Math.sin(time * m.bobSpeed + m.phase) * 0.9;
+            });
+
+            // Streaming cyber particles flying forward continuously
+            const pAttr = particleGeo.attributes.position;
+            for (let i = 0; i < streamCount; i++) {
+                let z = pAttr.getZ(i) + 0.14;
+                if (z > 25) z = -85;
+                pAttr.setZ(i, z);
+            }
+            pAttr.needsUpdate = true;
+            particlesMesh.rotation.z = time * 0.015;
+
+            // Infinite forward-scrolling floor & ceiling cyber grids
+            const gridSpeed = 0.09;
+            [floorGrid1, floorGrid2, ceilGrid1, ceilGrid2].forEach(g => {
+                g.position.z += gridSpeed;
+                if (g.position.z >= 60) g.position.z -= 120;
+            });
+
+            // Orbiting dynamic lights
+            pointLight.position.x = Math.cos(time * 0.8) * 6;
+            pointLight.position.z = Math.sin(time * 0.8) * 6;
+            backLight.position.x = Math.cos(-time * 0.6) * 6;
+            backLight.position.z = Math.sin(-time * 0.6) * 6;
+
+            // Continuous cinematic camera drift
+            camera.position.x = Math.sin(time * 0.25) * 3.2;
+            camera.position.y = 2.1 + Math.sin(time * 0.4) * 0.75;
+            camera.position.z = 12.5 + Math.cos(time * 0.2) * 1.4;
+            camera.lookAt(0, 0.3, -1);
+
             renderer.render(scene, camera);
         }
         animate();
