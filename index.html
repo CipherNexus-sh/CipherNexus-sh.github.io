@@ -295,46 +295,61 @@
             margin: 50px 0;
         }
 
-        @keyframes cardCyberIntro {
+        @keyframes realisticPaperFall {
             0% {
                 opacity: 0;
-                transform: perspective(1200px)
-                    translate3d(var(--start-x, -85vw), var(--start-y, -35vh), 220px)
-                    rotateX(var(--start-rx, 26deg))
-                    rotateY(var(--start-ry, -24deg))
-                    rotateZ(var(--start-rz, -18deg))
-                    scale(1.22);
-                filter: brightness(1.4);
+                transform: perspective(1400px)
+                    translate3d(var(--start-x, -120px), -150px, 260px)
+                    rotateX(48deg)
+                    rotateY(var(--bank-y, -28deg))
+                    rotateZ(var(--tilt-z, -16deg))
+                    scale(1.18);
+                box-shadow: 0 45px 80px rgba(0, 0, 0, 0.75), 0 0 25px rgba(0, 255, 255, 0.25);
+            }
+            22% {
+                opacity: 1;
+                transform: perspective(1400px)
+                    translate3d(var(--sway-1, 45px), -75px, 165px)
+                    rotateX(28deg)
+                    rotateY(calc(var(--bank-y, -28deg) * -0.55))
+                    rotateZ(calc(var(--tilt-z, -16deg) * -0.45))
+                    scale(1.10);
+            }
+            48% {
+                opacity: 1;
+                transform: perspective(1400px)
+                    translate3d(var(--sway-2, -28px), -20px, 75px)
+                    rotateX(14deg)
+                    rotateY(calc(var(--bank-y, -28deg) * 0.35))
+                    rotateZ(calc(var(--tilt-z, -16deg) * 0.28))
+                    scale(1.04);
             }
             72% {
                 opacity: 1;
-                transform: perspective(1200px)
-                    translate3d(0, 8px, 10px)
-                    rotateX(-3deg)
-                    rotateY(2deg)
-                    rotateZ(calc(var(--start-rz, 0deg) * -0.08))
-                    scale(0.98);
-                filter: brightness(1.1);
+                transform: perspective(1400px)
+                    translate3d(calc(var(--sway-2, -28px) * -0.25), 5px, 16px)
+                    rotateX(-5deg)
+                    rotateY(calc(var(--bank-y, -28deg) * -0.14))
+                    rotateZ(calc(var(--tilt-z, -16deg) * -0.1))
+                    scale(0.995);
             }
-            88% {
+            86% {
                 opacity: 1;
-                transform: perspective(1200px)
-                    translate3d(0, -3px, 0)
-                    rotateX(1deg)
+                transform: perspective(1400px)
+                    translate3d(0, -2px, 3px)
+                    rotateX(2.5deg)
                     rotateY(0deg)
-                    rotateZ(0deg)
-                    scale(1.01);
-                filter: brightness(1.02);
+                    rotateZ(calc(var(--tilt-z, -16deg) * 0.04))
+                    scale(1.003);
             }
             100% {
                 opacity: 1;
-                transform: perspective(1200px)
+                transform: perspective(1400px)
                     translate3d(0, 0, 0)
                     rotateX(0deg)
                     rotateY(0deg)
                     rotateZ(0deg)
                     scale(1);
-                filter: brightness(1);
             }
         }
 
@@ -362,9 +377,14 @@
             padding: 28px 20px;
             transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
             border: 1px solid rgba(0, 255, 255, 0.2);
+            opacity: 0;
+            will-change: transform, opacity;
+        }
+
+        .skill-card.paper-landed, .project-card.paper-landed {
             animation:
-                cardCyberIntro 1.05s cubic-bezier(0.22, 1, 0.36, 1) var(--intro-delay, 0s) both,
-                cyberPulse 4.5s ease-in-out var(--pulse-delay, 0s) infinite;
+                realisticPaperFall 1.45s cubic-bezier(0.25, 0.85, 0.35, 1) var(--fall-delay, 0s) both,
+                cyberPulse 4.5s ease-in-out calc(var(--fall-delay, 0s) + 1.45s) infinite;
         }
 
         .skill-icon, .project-card > i {
@@ -378,9 +398,9 @@
             text-align: center;
             padding: 26px 20px;
             animation:
-                cardCyberIntro 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both,
-                heroFloat 4.2s ease-in-out 1.1s infinite,
-                cyberPulse 4s ease-in-out 1.1s infinite;
+                realisticPaperFall 1.35s cubic-bezier(0.25, 0.85, 0.35, 1) 0.1s both,
+                heroFloat 4.2s ease-in-out 1.45s infinite,
+                cyberPulse 4s ease-in-out 1.45s infinite;
         }
 
         .hero-core-panel i {
@@ -1221,32 +1241,41 @@
             setTimeout(() => alert("If PDF not found, email me directly for resume."), 500);
         });
         
-        // Staggered paper-fly-and-fall intro from different sides for ALL cards
-        const paperOrigins = [
-            { x: '-105vw', y: '-35vh', rx: '28deg',  ry: '-26deg', rz: '-22deg' },
-            { x: '105vw',  y: '-25vh', rx: '22deg',  ry: '28deg',  rz: '20deg'  },
-            { x: '-75vw',  y: '40vh',  rx: '-24deg', ry: '-20deg', rz: '16deg'  },
-            { x: '80vw',   y: '35vh',  rx: '-20deg', ry: '24deg',  rz: '-18deg' },
-            { x: '-45vw',  y: '-55vh', rx: '32deg',  ry: '-14deg', rz: '-14deg' },
-            { x: '45vw',   y: '-50vh', rx: '30deg',  ry: '16deg',  rz: '15deg'  }
+        // Ultra-realistic fluttering paper-fall animation triggered as you scroll
+        const paperProfiles = [
+            { startX: '-160px', sway1: '55px',  sway2: '-30px', bankY: '-30deg', tiltZ: '-18deg' },
+            { startX: '160px',  sway1: '-55px', sway2: '32px',  bankY: '30deg',  tiltZ: '18deg'  },
+            { startX: '-110px', sway1: '42px',  sway2: '-22px', bankY: '-22deg', tiltZ: '14deg'  },
+            { startX: '110px',  sway1: '-42px', sway2: '24px',  bankY: '24deg',  tiltZ: '-15deg' },
+            { startX: '-70px',  sway1: '36px',  sway2: '-18px', bankY: '-18deg', tiltZ: '-12deg' },
+            { startX: '70px',   sway1: '-36px', sway2: '18px',  bankY: '18deg',  tiltZ: '12deg'  }
         ];
         const cards = document.querySelectorAll('.skill-card, .project-card');
         cards.forEach((card, i) => {
-            const origin = paperOrigins[i % paperOrigins.length];
-            card.style.setProperty('--start-x', origin.x);
-            card.style.setProperty('--start-y', origin.y);
-            card.style.setProperty('--start-rx', origin.rx);
-            card.style.setProperty('--start-ry', origin.ry);
-            card.style.setProperty('--start-rz', origin.rz);
+            const p = paperProfiles[i % paperProfiles.length];
+            card.style.setProperty('--start-x', p.startX);
+            card.style.setProperty('--sway-1', p.sway1);
+            card.style.setProperty('--sway-2', p.sway2);
+            card.style.setProperty('--bank-y', p.bankY);
+            card.style.setProperty('--tilt-z', p.tiltZ);
         });
-        document.querySelectorAll('.skill-card').forEach((card, i) => {
-            card.style.setProperty('--intro-delay', `${0.15 + i * 0.12}s`);
-            card.style.setProperty('--pulse-delay', `${1.2 + i * 0.4}s`);
-        });
-        document.querySelectorAll('.project-card').forEach((card, i) => {
-            card.style.setProperty('--intro-delay', `${0.4 + i * 0.09}s`);
-            card.style.setProperty('--pulse-delay', `${1.5 + (i % 4) * 0.6}s`);
-        });
+
+        if ('IntersectionObserver' in window) {
+            const paperObserver = new IntersectionObserver((entries, obs) => {
+                let batchIndex = 0;
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.setProperty('--fall-delay', `${(batchIndex % 4) * 0.11}s`);
+                        entry.target.classList.add('paper-landed');
+                        batchIndex++;
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+            cards.forEach(card => paperObserver.observe(card));
+        } else {
+            cards.forEach(card => card.classList.add('paper-landed'));
+        }
 
         // Card hover & 3D tilt effects (throttled for smooth 60fps)
         let tiltFrame = null;
@@ -1257,6 +1286,7 @@
                 const my = e.clientY / window.innerHeight;
                 const vh = window.innerHeight;
                 cards.forEach(card => {
+                    if (!card.classList.contains('paper-landed')) return;
                     const rect = card.getBoundingClientRect();
                     if (rect.bottom < 0 || rect.top > vh) return;
                     const dx = (mx - (rect.left + rect.width/2) / window.innerWidth) * 10;
