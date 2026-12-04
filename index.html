@@ -139,20 +139,14 @@
             100% { transform: translateY(120vh); }
         }
 
-        @keyframes cyberPulse {
-            0%, 100% {
-                border-color: rgba(0, 255, 255, 0.22);
-                box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 8px rgba(0, 255, 255, 0.08);
-            }
-            50% {
-                border-color: rgba(0, 255, 255, 0.55);
-                box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5), 0 0 22px rgba(0, 255, 255, 0.25), 0 0 10px rgba(255, 0, 255, 0.14);
-            }
+        @keyframes cyberPulseOpacity {
+            0%, 100% { opacity: 0.25; }
+            50% { opacity: 0.95; }
         }
 
         @keyframes iconFloat {
-            0%, 100% { transform: translateY(0px) scale(1); filter: drop-shadow(0 0 6px rgba(0, 255, 255, 0.45)); }
-            50% { transform: translateY(-6px) scale(1.06); filter: drop-shadow(0 0 14px rgba(0, 255, 255, 0.85)); }
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(0, -6px, 0) scale(1.06); }
         }
 
         @keyframes heroFloat {
@@ -308,20 +302,36 @@
         }
 
         .skill-card, .project-card {
-            background: rgba(8, 12, 22, 0.7);
+            position: relative;
+            background: rgba(8, 12, 22, 0.72);
             backdrop-filter: blur(10px);
             border-radius: 24px;
             padding: 28px 20px;
-            border: 1px solid rgba(0, 255, 255, 0.2);
+            border: 1px solid rgba(0, 255, 255, 0.25);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
             opacity: 0;
-            will-change: transform, opacity;
             transform-style: preserve-3d;
+            contain: layout style;
+        }
+
+        .skill-card::after, .project-card::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: 24px;
+            border: 1px solid rgba(0, 255, 255, 0.55);
+            box-shadow: 0 0 22px rgba(0, 255, 255, 0.25), 0 0 10px rgba(255, 0, 255, 0.14);
+            opacity: 0;
+            pointer-events: none;
         }
 
         .skill-card.paper-landed, .project-card.paper-landed {
             opacity: 1;
             transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-            animation: cyberPulse 4.5s ease-in-out var(--pulse-delay, 0s) infinite;
+        }
+
+        .skill-card.paper-landed::after, .project-card.paper-landed::after {
+            animation: cyberPulseOpacity 4.5s ease-in-out var(--pulse-delay, 0s) infinite;
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -332,10 +342,14 @@
                 transform: none !important;
                 filter: none !important;
             }
+            .skill-card::after, .project-card::after {
+                animation: none !important;
+            }
         }
 
         .skill-icon, .project-card > i {
             display: inline-block;
+            filter: drop-shadow(0 0 8px rgba(0, 255, 255, 0.55));
             animation: iconFloat 3.6s ease-in-out infinite;
         }
 
@@ -344,10 +358,7 @@
             min-width: 180px;
             text-align: center;
             padding: 26px 20px;
-            will-change: transform, opacity;
-            animation:
-                heroFloat 4.5s ease-in-out 1.3s infinite,
-                cyberPulse 4s ease-in-out 1.3s infinite;
+            animation: heroFloat 4.5s ease-in-out 1.3s infinite;
         }
 
         .hero-core-panel i {
@@ -930,8 +941,8 @@
         scene.fog = new THREE.FogExp2(0x04040c, 0.018);
         const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 1000);
         camera.position.set(0, 2.2, 13);
-        const renderer = new THREE.WebGLRenderer({ canvas, alpha: false, antialias: true });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: false, antialias: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
         renderer.setSize(window.innerWidth, window.innerHeight);
 
         const ambientLight = new THREE.AmbientLight(0x181833, 1.2);
@@ -1076,8 +1087,11 @@
         scene.add(ceilGrid2);
 
         let time = 0;
+        let bgRafId = null;
+        const pArr = particleGeo.attributes.position.array;
         function animate() {
-            requestAnimationFrame(animate);
+            if (document.hidden) return;
+            bgRafId = requestAnimationFrame(animate);
             time += 0.01;
 
             // Core & wireframe continuous rotation + breathing pulse
@@ -1118,14 +1132,12 @@
                 m.mesh.position.y = m.baseY + Math.sin(time * m.bobSpeed + m.phase) * 0.9;
             });
 
-            // Streaming cyber particles flying forward continuously
-            const pAttr = particleGeo.attributes.position;
-            for (let i = 0; i < streamCount; i++) {
-                let z = pAttr.getZ(i) + 0.14;
-                if (z > 25) z = -85;
-                pAttr.setZ(i, z);
+            // Streaming cyber particles flying forward continuously (direct typed-array loop)
+            for (let i = 2; i < pArr.length; i += 3) {
+                pArr[i] += 0.14;
+                if (pArr[i] > 25) pArr[i] = -85;
             }
-            pAttr.needsUpdate = true;
+            particleGeo.attributes.position.needsUpdate = true;
             particlesMesh.rotation.z = time * 0.015;
 
             // Infinite forward-scrolling floor & ceiling cyber grids
@@ -1150,6 +1162,14 @@
             renderer.render(scene, camera);
         }
         animate();
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                if (bgRafId) cancelAnimationFrame(bgRafId);
+            } else {
+                animate();
+            }
+        });
         
         window.addEventListener('resize', () => {
             camera.aspect = window.innerWidth / window.innerHeight;
@@ -1196,6 +1216,8 @@
             cards.forEach(card => card.classList.add('paper-landed'));
         } else {
             gsap.registerPlugin(ScrollTrigger);
+            gsap.config({ force3D: true });
+            gsap.ticker.lagSmoothing(500, 33);
 
             // Helper: split text nodes inside headings into words for staggered reveal (preserves icons & spans)
             function wrapWords(el) {
@@ -1234,8 +1256,7 @@
                     duration: 0.9,
                     y: -24,
                     opacity: 0,
-                    filter: 'blur(3px)',
-                    clearProps: 'transform,filter,opacity'
+                    clearProps: 'transform,opacity'
                 }, 0)
                 .from('.hero-badge', {
                     duration: 0.85,
@@ -1249,10 +1270,9 @@
                     y: 34,
                     rotationX: 18,
                     opacity: 0,
-                    filter: 'blur(3px)',
                     stagger: 0.075,
                     ease: 'expo.out',
-                    clearProps: 'transform,filter,opacity'
+                    clearProps: 'transform,opacity'
                 }, 0.14)
                 .from(['.typewriter', '.btn-group', '.social-links'], {
                     duration: 0.85,
@@ -1271,9 +1291,8 @@
                     rotationX: 8,
                     scale: 1.07,
                     opacity: 0,
-                    filter: 'blur(3px)',
                     ease: 'expo.out',
-                    clearProps: 'transform,filter,opacity'
+                    clearProps: 'transform,opacity'
                 }, 0.18);
 
             // Subtle scroll-linked parallax depth on hero panel
@@ -1364,9 +1383,7 @@
                     rotationY: p.ry,
                     rotationZ: p.rz,
                     scale: 1.12,
-                    opacity: 0,
-                    filter: 'blur(2px)',
-                    boxShadow: '0 32px 70px rgba(0, 0, 0, 0.72), 0 0 22px rgba(0, 255, 255, 0.22)'
+                    opacity: 0
                 });
                 card.dataset.pathIndex = i % landingPaths.length;
             });
@@ -1380,7 +1397,7 @@
                         const tl = gsap.timeline({
                             delay: idx * 0.085,
                             onComplete: () => {
-                                gsap.set(card, { clearProps: 'transform,filter,boxShadow,opacity,willChange' });
+                                gsap.set(card, { clearProps: 'transform,opacity' });
                                 card.style.setProperty('--pulse-delay', `${(idx % 4) * 0.5}s`);
                                 card.classList.add('paper-landed');
                             }
@@ -1397,7 +1414,6 @@
                             rotationZ: p.rz * 0.35,
                             scale: 1.05,
                             opacity: 1,
-                            filter: 'blur(0.6px)',
                             ease: 'sine.out'
                         })
                         // Controlled deceleration & flare right above target position
@@ -1410,8 +1426,6 @@
                             rotationY: 1,
                             rotationZ: p.settleRz,
                             scale: 1.01,
-                            filter: 'blur(0px)',
-                            boxShadow: '0 16px 36px rgba(0, 0, 0, 0.5), 0 0 16px rgba(0, 255, 255, 0.18)',
                             ease: 'power3.out'
                         })
                         // Gentle touchdown & natural settling (no artificial bounce)
@@ -1423,7 +1437,6 @@
                             rotationY: 0,
                             rotationZ: 0,
                             scale: 1,
-                            boxShadow: '0 12px 30px rgba(0, 0, 0, 0.45), 0 0 10px rgba(0, 255, 255, 0.1)',
                             ease: 'power2.out'
                         });
                     });
@@ -1431,27 +1444,24 @@
             });
         }
 
-        // Card hover & 3D tilt effects (throttled for smooth 60fps)
+        // Per-card 3D tilt on hover only (zero layout thrashing across off-hover cards)
         if (!prefersReducedMotion) {
-            let tiltFrame = null;
-            document.addEventListener('mousemove', (e) => {
-                if (tiltFrame) return;
-                tiltFrame = requestAnimationFrame(() => {
-                    const mx = e.clientX / window.innerWidth;
-                    const my = e.clientY / window.innerHeight;
-                    const vh = window.innerHeight;
-                    cards.forEach(card => {
-                        if (!card.classList.contains('paper-landed')) return;
+            cards.forEach(card => {
+                let raf = null;
+                card.addEventListener('mousemove', (e) => {
+                    if (!card.classList.contains('paper-landed') || raf) return;
+                    raf = requestAnimationFrame(() => {
                         const rect = card.getBoundingClientRect();
-                        if (rect.bottom < 0 || rect.top > vh) return;
-                        const dx = (mx - (rect.left + rect.width/2) / window.innerWidth) * 10;
-                        const dy = (my - (rect.top + rect.height/2) / vh) * 8;
-                        card.style.transform = `perspective(800px) rotateX(${dy * -0.5}deg) rotateY(${dx * 0.5}deg) translateY(-4px)`;
+                        const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
+                        const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 8;
+                        card.style.transform = `perspective(800px) rotateX(${-dy}deg) rotateY(${dx}deg) translate3d(0, -6px, 0) scale(1.02)`;
+                        raf = null;
                     });
-                    tiltFrame = null;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = '';
                 });
             });
-            cards.forEach(card => card.addEventListener('mouseleave', () => card.style.transform = ''));
         }
         
         // Glitch effect
