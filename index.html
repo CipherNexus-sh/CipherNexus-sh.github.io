@@ -241,6 +241,27 @@
             border: 1px solid rgba(0, 255, 255, 0.2);
         }
 
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.55s ease-out, transform 0.55s cubic-bezier(0.2, 0.9, 0.4, 1.1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .project-card p {
+            flex-grow: 1;
+        }
+
+        .project-tags {
+            margin-top: 8px;
+        }
+
         .skill-card:hover, .project-card:hover {
             transform: translateY(-8px) scale(1.02);
             border-color: #0ff;
@@ -576,28 +597,178 @@
             <h2 class="section-title"><i class="fab fa-github"></i> Active Projects</h2>
             <div class="projects-grid">
                 <div class="project-card">
+                    <i class="fas fa-user-secret" style="font-size: 2.2rem; color:#0ff;"></i>
+                    <h3>Nexus CTF Workstation</h3>
+                    <p>Local-first Manifest V3 Chromium security and CTF workstation with DevTools bridge, 29 decoders, and AES-256-GCM vaults.</p>
+                    <div class="project-tags">
+                        <div class="tag">TypeScript</div>
+                        <div class="tag">Manifest V3</div>
+                        <div class="tag">CTF</div>
+                    </div>
+                    <a href="https://github.com/CipherNexus-sh/nexus-ctf-workstation" target="_blank" rel="noopener noreferrer" class="github-link"><i class="fab fa-github"></i> View Repository →</a>
+                </div>
+                <div class="project-card">
+                    <i class="fas fa-spider" style="font-size: 2.2rem; color:#f0f;"></i>
+                    <h3>WebSec Recon Extension</h3>
+                    <p>Manifest V3 Chrome/Edge extension for passive web recon, JS endpoint extraction, HTTP repeater, and CORS/JWT checks.</p>
+                    <div class="project-tags">
+                        <div class="tag">JavaScript</div>
+                        <div class="tag">WebSec</div>
+                        <div class="tag">Recon</div>
+                    </div>
+                    <a href="https://github.com/CipherNexus-sh/websec-recon-extension" target="_blank" rel="noopener noreferrer" class="github-link"><i class="fab fa-github"></i> View Repository →</a>
+                </div>
+                <div class="project-card">
+                    <i class="fas fa-network-wired" style="font-size: 2.2rem; color:#0ff;"></i>
+                    <h3>Packet Forge Workbench</h3>
+                    <p>Dark-mode Scapy + Tkinter GUI to craft ICMP, TCP, UDP/DNS &amp; ARP packets with a live sniffer and PCAP replay.</p>
+                    <div class="project-tags">
+                        <div class="tag">Python</div>
+                        <div class="tag">Scapy</div>
+                        <div class="tag">Tkinter</div>
+                    </div>
+                    <a href="https://github.com/CipherNexus-sh/Packet-Forge-Workbench" target="_blank" rel="noopener noreferrer" class="github-link"><i class="fab fa-github"></i> View Repository →</a>
+                </div>
+                <div class="project-card">
+                    <i class="fas fa-shield-alt" style="font-size: 2.2rem; color:#f0f;"></i>
+                    <h3>Py HTTP Intercept Proxy</h3>
+                    <p>Lightweight Python aiohttp HTTP/HTTPS intercepting proxy and MITM certificate helper for traffic inspection.</p>
+                    <div class="project-tags">
+                        <div class="tag">Python</div>
+                        <div class="tag">aiohttp</div>
+                        <div class="tag">MITM</div>
+                    </div>
+                    <a href="https://github.com/CipherNexus-sh/py-http-intercept-proxy" target="_blank" rel="noopener noreferrer" class="github-link"><i class="fab fa-github"></i> View Repository →</a>
+                </div>
+                <div class="project-card">
+                    <i class="fas fa-terminal" style="font-size: 2.2rem; color:#0ff;"></i>
+                    <h3>Kali Command Copilot</h3>
+                    <p>Natural-language pentest CLI that maps queries to Kali tool commands with a JSON knowledge base and session variables.</p>
+                    <div class="project-tags">
+                        <div class="tag">Python</div>
+                        <div class="tag">CLI</div>
+                        <div class="tag">Kali Linux</div>
+                    </div>
+                    <a href="https://github.com/CipherNexus-sh/Kali-Command-Copilot" target="_blank" rel="noopener noreferrer" class="github-link"><i class="fab fa-github"></i> View Repository →</a>
+                </div>
+                <div class="project-card">
+                    <i class="fas fa-wave-square" style="font-size: 2.2rem; color:#f0f;"></i>
+                    <h3>ICMP Payload Inspector</h3>
+                    <p>Lightweight Scapy sniffer that captures ICMP Echo Requests and decodes &amp; inspects raw packet payloads.</p>
+                    <div class="project-tags">
+                        <div class="tag">Python</div>
+                        <div class="tag">Scapy</div>
+                        <div class="tag">ICMP</div>
+                    </div>
+                    <a href="https://github.com/CipherNexus-sh/ICMP-Payload-Inspector" target="_blank" rel="noopener noreferrer" class="github-link"><i class="fab fa-github"></i> View Repository →</a>
+                </div>
+                <div class="project-card">
+                    <i class="fas fa-key" style="font-size: 2.2rem; color:#0ff;"></i>
+                    <h3>Wordlist Forge</h3>
+                    <p>Custom wordlist CLI combining words, numbers &amp; symbols with output size estimation and automatic deduplication.</p>
+                    <div class="project-tags">
+                        <div class="tag">Python</div>
+                        <div class="tag">CLI</div>
+                        <div class="tag">Security</div>
+                    </div>
+                    <a href="https://github.com/CipherNexus-sh/Wordlist-Forge" target="_blank" rel="noopener noreferrer" class="github-link"><i class="fab fa-github"></i> View Repository →</a>
+                </div>
+                <div class="project-card">
+                    <i class="fas fa-satellite-dish" style="font-size: 2.2rem; color:#f0f;"></i>
+                    <h3>Web Telemetry Inspector</h3>
+                    <p>Flask + JS telemetry lab that captures browser metadata &amp; geolocation and demonstrates consent-based cam preview.</p>
+                    <div class="project-tags">
+                        <div class="tag">Flask</div>
+                        <div class="tag">JavaScript</div>
+                        <div class="tag">WebSec</div>
+                    </div>
+                    <a href="https://github.com/CipherNexus-sh/Web-Telemetry-Inspector" target="_blank" rel="noopener noreferrer" class="github-link"><i class="fab fa-github"></i> View Repository →</a>
+                </div>
+                <div class="project-card">
+                    <i class="fas fa-microchip" style="font-size: 2.2rem; color:#0ff;"></i>
+                    <h3>ESP32 CyberDeck Toolkit</h3>
+                    <p>ESP32 OLED + BLE HID firmware featuring a SoftAP web keyboard interface and multi-mode TCP &amp; device control.</p>
+                    <div class="project-tags">
+                        <div class="tag">C++</div>
+                        <div class="tag">ESP32</div>
+                        <div class="tag">BLE HID</div>
+                    </div>
+                    <a href="https://github.com/CipherNexus-sh/ESP32-CyberDeck-Toolkit" target="_blank" rel="noopener noreferrer" class="github-link"><i class="fab fa-github"></i> View Repository →</a>
+                </div>
+                <div class="project-card">
+                    <i class="fas fa-keyboard" style="font-size: 2.2rem; color:#f0f;"></i>
+                    <h3>ESP32 BLE KeyBridge</h3>
+                    <p>ESP32 Serial-to-BLE HID bridge with a Python pyserial host controller for automated keystroke sequence playback.</p>
+                    <div class="project-tags">
+                        <div class="tag">Python</div>
+                        <div class="tag">ESP32</div>
+                        <div class="tag">BLE</div>
+                    </div>
+                    <a href="https://github.com/CipherNexus-sh/ESP32-BLE-KeyBridge" target="_blank" rel="noopener noreferrer" class="github-link"><i class="fab fa-github"></i> View Repository →</a>
+                </div>
+                <div class="project-card">
+                    <i class="fas fa-plug" style="font-size: 2.2rem; color:#0ff;"></i>
+                    <h3>WS Browser Remote Bridge</h3>
+                    <p>Manifest V3 browser extension and Python asyncio WebSocket bridge for local tab automation and remote control.</p>
+                    <div class="project-tags">
+                        <div class="tag">JavaScript</div>
+                        <div class="tag">WebSocket</div>
+                        <div class="tag">Python</div>
+                    </div>
+                    <a href="https://github.com/CipherNexus-sh/ws-browser-remote-bridge" target="_blank" rel="noopener noreferrer" class="github-link"><i class="fab fa-github"></i> View Repository →</a>
+                </div>
+                <div class="project-card">
+                    <i class="fas fa-cookie-bite" style="font-size: 2.2rem; color:#f0f;"></i>
+                    <h3>Selenium Session Exporter</h3>
+                    <p>Python Selenium CLI utility for exporting browser session cookies cleanly in JSON, JS, and CSV formats.</p>
+                    <div class="project-tags">
+                        <div class="tag">Python</div>
+                        <div class="tag">Selenium</div>
+                        <div class="tag">CLI</div>
+                    </div>
+                    <a href="https://github.com/CipherNexus-sh/selenium-session-exporter" target="_blank" rel="noopener noreferrer" class="github-link"><i class="fab fa-github"></i> View Repository →</a>
+                </div>
+                <div class="project-card">
                     <i class="fab fa-python" style="font-size: 2.2rem; color:#0ff;"></i>
                     <h3>Python Remote Shell</h3>
-                    <p>Educational remote command execution using Python sockets. Network discovery via MAC address.</p>
-                    <div class="tag">Python</div>
-                    <div class="tag">Sockets</div>
-                    <a href="https://github.com/CipherNexus-ops/python-remote-shell-demo" target="_blank" class="github-link"><i class="fab fa-github"></i> View Repository →</a>
+                    <p>Educational remote command execution using Python sockets and network discovery via MAC address.</p>
+                    <div class="project-tags">
+                        <div class="tag">Python</div>
+                        <div class="tag">Sockets</div>
+                    </div>
+                    <a href="https://github.com/CipherNexus-sh/python-remote-shell-demo" target="_blank" rel="noopener noreferrer" class="github-link"><i class="fab fa-github"></i> View Repository →</a>
                 </div>
                 <div class="project-card">
                     <i class="fas fa-lock" style="font-size: 2.2rem; color:#f0f;"></i>
                     <h3>Password Strength Checker</h3>
-                    <p>Analyzes password strength, pattern detection, security scoring using regex.</p>
-                    <div class="tag">Python</div>
-                    <div class="tag">Regex</div>
-                    <a href="https://github.com/CipherNexus-ops/Password-checker" target="_blank" class="github-link"><i class="fab fa-github"></i> View Repository →</a>
+                    <p>Analyzes password strength, pattern detection, and security scoring using regular expressions.</p>
+                    <div class="project-tags">
+                        <div class="tag">Python</div>
+                        <div class="tag">Regex</div>
+                    </div>
+                    <a href="https://github.com/CipherNexus-sh/Password-checker" target="_blank" rel="noopener noreferrer" class="github-link"><i class="fab fa-github"></i> View Repository →</a>
                 </div>
                 <div class="project-card">
-                    <i class="fas fa-terminal" style="font-size: 2.2rem; color:#0ff;"></i>
-                    <h3>NetRecon Suite</h3>
-                    <p>Bash + Python hybrid for automated network recon and log parsing.</p>
-                    <div class="tag">Bash</div>
-                    <div class="tag">Python</div>
-                    <span class="github-link" style="cursor:default;"><i class="fas fa-cogs"></i> Private / Upcoming</span>
+                    <i class="fas fa-robot" style="font-size: 2.2rem; color:#0ff;"></i>
+                    <h3>WhatsApp Fee Manager</h3>
+                    <p>Tuition fee reminder automation suite with a CustomTkinter/Playwright desktop app and Manifest V3 extension.</p>
+                    <div class="project-tags">
+                        <div class="tag">Python</div>
+                        <div class="tag">Playwright</div>
+                        <div class="tag">Automation</div>
+                    </div>
+                    <a href="https://github.com/CipherNexus-sh/whatsapp-fee-manager" target="_blank" rel="noopener noreferrer" class="github-link"><i class="fab fa-github"></i> View Repository →</a>
+                </div>
+                <div class="project-card">
+                    <i class="fas fa-mobile-alt" style="font-size: 2.2rem; color:#f0f;"></i>
+                    <h3>MCQ Practice Android</h3>
+                    <p>Offline-first Android WebView quiz app with 600 pre-bundled CBSE Class 12 MCQs and timed exam mode.</p>
+                    <div class="project-tags">
+                        <div class="tag">HTML</div>
+                        <div class="tag">Android</div>
+                        <div class="tag">WebView</div>
+                    </div>
+                    <a href="https://github.com/CipherNexus-sh/mcq-practice-android" target="_blank" rel="noopener noreferrer" class="github-link"><i class="fab fa-github"></i> View Repository →</a>
                 </div>
             </div>
         </section>
@@ -743,16 +914,45 @@
             setTimeout(() => alert("If PDF not found, email me directly for resume."), 500);
         });
         
-        // Card hover effects
+        // Scroll-reveal animation for project cards
+        const projectCards = document.querySelectorAll('.project-card');
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries, obs) => {
+                let batchIndex = 0;
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        const delay = (batchIndex % 4) * 90;
+                        batchIndex++;
+                        setTimeout(() => {
+                            entry.target.classList.add('visible');
+                        }, delay);
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+            projectCards.forEach(card => observer.observe(card));
+        } else {
+            projectCards.forEach(card => card.classList.add('visible'));
+        }
+
+        // Card hover & 3D tilt effects (throttled for smooth 60fps)
         const cards = document.querySelectorAll('.skill-card, .project-card');
+        let tiltFrame = null;
         document.addEventListener('mousemove', (e) => {
-            const mx = e.clientX / window.innerWidth;
-            const my = e.clientY / window.innerHeight;
-            cards.forEach(card => {
-                const rect = card.getBoundingClientRect();
-                const dx = (mx - (rect.left + rect.width/2) / window.innerWidth) * 10;
-                const dy = (my - (rect.top + rect.height/2) / window.innerHeight) * 8;
-                card.style.transform = `perspective(800px) rotateX(${dy * -0.5}deg) rotateY(${dx * 0.5}deg) translateY(-4px)`;
+            if (tiltFrame) return;
+            tiltFrame = requestAnimationFrame(() => {
+                const mx = e.clientX / window.innerWidth;
+                const my = e.clientY / window.innerHeight;
+                const vh = window.innerHeight;
+                cards.forEach(card => {
+                    if (card.classList.contains('project-card') && !card.classList.contains('visible')) return;
+                    const rect = card.getBoundingClientRect();
+                    if (rect.bottom < 0 || rect.top > vh) return;
+                    const dx = (mx - (rect.left + rect.width/2) / window.innerWidth) * 10;
+                    const dy = (my - (rect.top + rect.height/2) / vh) * 8;
+                    card.style.transform = `perspective(800px) rotateX(${dy * -0.5}deg) rotateY(${dx * 0.5}deg) translateY(-4px)`;
+                });
+                tiltFrame = null;
             });
         });
         cards.forEach(card => card.addEventListener('mouseleave', () => card.style.transform = ''));
