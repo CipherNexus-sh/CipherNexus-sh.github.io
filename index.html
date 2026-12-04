@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -298,21 +298,13 @@
             margin: 50px 0;
         }
 
-        @keyframes heroCyberIntro {
-            0% {
-                opacity: 0;
-                transform: translateY(30px) scale(0.95);
-                filter: blur(6px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-                filter: blur(0px);
-            }
+        .hero-content {
+            will-change: transform, opacity;
         }
 
-        .hero-content {
-            animation: heroCyberIntro 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+        .reveal-word {
+            display: inline-block;
+            will-change: transform, opacity;
         }
 
         .skill-card, .project-card {
@@ -328,15 +320,17 @@
 
         .skill-card.paper-landed, .project-card.paper-landed {
             opacity: 1;
-            transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1), border-color 0.3s ease, box-shadow 0.3s ease;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
             animation: cyberPulse 4.5s ease-in-out var(--pulse-delay, 0s) infinite;
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .skill-card, .project-card, .hero-content, .hero-core-panel {
+            .skill-card, .project-card, .hero-content, .hero-core-panel, .reveal-word {
                 opacity: 1 !important;
                 animation: none !important;
                 transition: none !important;
+                transform: none !important;
+                filter: none !important;
             }
         }
 
@@ -350,10 +344,10 @@
             min-width: 180px;
             text-align: center;
             padding: 26px 20px;
+            will-change: transform, opacity;
             animation:
-                heroCyberIntro 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both,
-                heroFloat 4.2s ease-in-out 1.1s infinite,
-                cyberPulse 4s ease-in-out 1.1s infinite;
+                heroFloat 4.5s ease-in-out 1.3s infinite,
+                cyberPulse 4s ease-in-out 1.3s infinite;
         }
 
         .hero-core-panel i {
@@ -649,166 +643,9 @@
             .info-grid { flex-direction: column; gap: 15px; }
             .form-row { grid-template-columns: 1fr; gap: 0; }
         }
-
-        /* Cinematic Airplane Landing Intro */
-        body.intro-active {
-            overflow: hidden;
-            height: 100vh;
-        }
-
-        body.intro-active .container {
-            opacity: 0;
-            transform: scale(0.98);
-        }
-
-        .container {
-            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        #intro-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 99999;
-            background: #03050d;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            pointer-events: auto;
-        }
-
-        #intro-canvas {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
-
-        .intro-vignette {
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at center, transparent 35%, rgba(2, 4, 10, 0.78) 100%);
-            pointer-events: none;
-        }
-
-        .intro-hud {
-            position: relative;
-            z-index: 2;
-            text-align: center;
-            pointer-events: none;
-            padding: 0 20px;
-            margin-top: -18vh;
-        }
-
-        .intro-kicker {
-            font-family: monospace;
-            font-size: 0.78rem;
-            letter-spacing: 0.32em;
-            color: #0ff;
-            text-transform: uppercase;
-            opacity: 0;
-            margin-bottom: 12px;
-        }
-
-        .intro-title {
-            font-size: clamp(2rem, 5vw, 4rem);
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            background: linear-gradient(120deg, #ffffff, #0ff, #f0f);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            opacity: 0;
-            transform: translateY(16px);
-        }
-
-        .intro-sub {
-            font-family: monospace;
-            font-size: 0.85rem;
-            color: rgba(204, 245, 255, 0.75);
-            letter-spacing: 0.18em;
-            margin-top: 10px;
-            opacity: 0;
-        }
-
-        .intro-controls {
-            position: absolute;
-            bottom: 32px;
-            right: 32px;
-            z-index: 5;
-            display: flex;
-            gap: 12px;
-            align-items: center;
-        }
-
-        .intro-btn {
-            background: rgba(6, 12, 24, 0.75);
-            border: 1px solid rgba(0, 255, 255, 0.45);
-            color: #0ff;
-            padding: 10px 20px;
-            border-radius: 30px;
-            font-family: 'Space Grotesk', monospace;
-            font-size: 0.78rem;
-            letter-spacing: 0.14em;
-            cursor: pointer;
-            backdrop-filter: blur(8px);
-            transition: all 0.25s ease;
-        }
-
-        .intro-btn:hover {
-            background: rgba(0, 255, 255, 0.15);
-            box-shadow: 0 0 18px rgba(0, 255, 255, 0.35);
-            color: #fff;
-        }
-
-        .intro-status-bar {
-            position: absolute;
-            bottom: 36px;
-            left: 32px;
-            z-index: 5;
-            font-family: monospace;
-            font-size: 0.72rem;
-            letter-spacing: 0.16em;
-            color: rgba(0, 255, 255, 0.65);
-            pointer-events: none;
-        }
-
-        @media (max-width: 600px) {
-            .intro-controls { bottom: 20px; right: 16px; }
-            .intro-status-bar { bottom: 24px; left: 16px; font-size: 0.65rem; }
-            .intro-hud { margin-top: -12vh; }
-        }
     </style>
 </head>
 <body>
-    <div id="intro-overlay" aria-hidden="true" style="display:none;">
-        <canvas id="intro-canvas"></canvas>
-        <div class="intro-vignette"></div>
-        <div class="intro-hud">
-            <div class="intro-kicker" id="introKicker">INCOMING APPROACH · RWY 01 · CIPHERNEXUS</div>
-            <div class="intro-title" id="introTitle">AMAL CHAND</div>
-            <div class="intro-sub" id="introSub">CYBER SECURITY PROFESSIONAL</div>
-        </div>
-        <div class="intro-status-bar" id="introTelemetry">ALT 1,200 FT · SPD 148 KTS</div>
-        <div class="intro-controls">
-            <button type="button" class="intro-btn" id="introSoundBtn"><i class="fas fa-volume-mute"></i> SOUND</button>
-            <button type="button" class="intro-btn" id="skipIntroBtn">SKIP INTRO →</button>
-        </div>
-    </div>
-    <script>
-        (function () {
-            const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            const played = sessionStorage.getItem('cn_intro_played') === '1';
-            const overlay = document.getElementById('intro-overlay');
-            if (!reduced && !played && overlay) {
-                document.body.classList.add('intro-active');
-                overlay.style.display = 'flex';
-            } else if (overlay) {
-                overlay.remove();
-            }
-        })();
-    </script>
 
     <canvas id="bg-canvas"></canvas>
     <div class="ambient-overlay"></div>
@@ -1351,7 +1188,7 @@
             setTimeout(() => alert("If PDF not found, email me directly for resume."), 500);
         });
         
-        // Cinematic GSAP Paper-Toss-and-Settle Animation across all directions
+        // Unified Landing-Physics Choreography (GSAP + ScrollTrigger)
         const cards = document.querySelectorAll('.skill-card, .project-card');
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1360,40 +1197,178 @@
         } else {
             gsap.registerPlugin(ScrollTrigger);
 
-            // Responsive throw distances for desktop & mobile
-            const isMobile = window.innerWidth < 768;
-            const dx = isMobile ? window.innerWidth * 0.55 : Math.min(window.innerWidth * 0.42, 520);
-            const dy = isMobile ? window.innerHeight * 0.28 : Math.min(window.innerHeight * 0.34, 300);
-            const dz = isMobile ? 140 : 240;
+            // Helper: split text nodes inside headings into words for staggered reveal (preserves icons & spans)
+            function wrapWords(el) {
+                if (!el) return [];
+                const wrapped = [];
+                const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+                const textNodes = [];
+                let node;
+                while ((node = walker.nextNode())) {
+                    if (node.nodeValue.trim().length > 0) textNodes.push(node);
+                }
+                textNodes.forEach(tNode => {
+                    const frag = document.createDocumentFragment();
+                    tNode.nodeValue.split(/(\s+)/).forEach(part => {
+                        if (/^\s+$/.test(part)) {
+                            frag.appendChild(document.createTextNode(part));
+                        } else if (part.length > 0) {
+                            const span = document.createElement('span');
+                            span.className = 'reveal-word';
+                            span.textContent = part;
+                            frag.appendChild(span);
+                            wrapped.push(span);
+                        }
+                    });
+                    tNode.parentNode.replaceChild(frag, tNode);
+                });
+                return wrapped;
+            }
 
-            // 8 multi-directional paper origins: left, right, top, bottom & 4 diagonal corners
-            const paperOrigins = [
-                { x: -dx,        y: -dy * 0.65, z: dz,       rx: 32,  ry: -28, rz: -22, settleRz: 2.2  }, // Top-Left diagonal
-                { x: dx,         y: -dy * 0.65, z: dz,       rx: 28,  ry: 28,  rz: 20,  settleRz: -2.0 }, // Top-Right diagonal
-                { x: -dx * 1.1,  y: 0,          z: dz * 0.8, rx: 14,  ry: -34, rz: -16, settleRz: 1.8  }, // Left
-                { x: dx * 1.1,   y: 0,          z: dz * 0.8, rx: 14,  ry: 34,  rz: 16,  settleRz: -1.8 }, // Right
-                { x: 0,          y: -dy * 1.1,  z: dz * 1.1, rx: 42,  ry: 8,   rz: -10, settleRz: 1.4  }, // Top
-                { x: 0,          y: dy * 0.95,  z: dz * 0.7, rx: -36, ry: -8,  rz: 12,  settleRz: -1.5 }, // Bottom
-                { x: -dx * 0.9,  y: dy * 0.75,  z: dz * 0.9, rx: -26, ry: -24, rz: 18,  settleRz: -2.1 }, // Bottom-Left diagonal
-                { x: dx * 0.9,   y: dy * 0.75,  z: dz * 0.9, rx: -26, ry: 24,  rz: -18, settleRz: 2.1  }  // Bottom-Right diagonal
+            // 1. INTRO ANIMATION: Smooth sine-glide approach & controlled deceleration into position
+            const heroWords = wrapWords(document.querySelector('.hero h1'));
+            const introTl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+
+            introTl
+                .from('header', {
+                    duration: 0.9,
+                    y: -24,
+                    opacity: 0,
+                    filter: 'blur(3px)',
+                    clearProps: 'transform,filter,opacity'
+                }, 0)
+                .from('.hero-badge', {
+                    duration: 0.85,
+                    y: 22,
+                    x: -14,
+                    opacity: 0,
+                    clearProps: 'transform,opacity'
+                }, 0.08)
+                .from(heroWords, {
+                    duration: 0.95,
+                    y: 34,
+                    rotationX: 18,
+                    opacity: 0,
+                    filter: 'blur(3px)',
+                    stagger: 0.075,
+                    ease: 'expo.out',
+                    clearProps: 'transform,filter,opacity'
+                }, 0.14)
+                .from(['.typewriter', '.btn-group', '.social-links'], {
+                    duration: 0.85,
+                    y: 22,
+                    opacity: 0,
+                    stagger: 0.1,
+                    clearProps: 'transform,opacity'
+                }, 0.34)
+                .from('.hero-core-panel', {
+                    duration: 1.15,
+                    transformPerspective: 1200,
+                    x: 45,
+                    y: -30,
+                    z: 100,
+                    rotationY: -12,
+                    rotationX: 8,
+                    scale: 1.07,
+                    opacity: 0,
+                    filter: 'blur(3px)',
+                    ease: 'expo.out',
+                    clearProps: 'transform,filter,opacity'
+                }, 0.18);
+
+            // Subtle scroll-linked parallax depth on hero panel
+            gsap.to('.hero-core-panel', {
+                y: -26,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '#home',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: 1
+                }
+            });
+
+            // 2. SECTION HEADING & TEXT REVEALS
+            document.querySelectorAll('.section-title').forEach(title => {
+                const words = wrapWords(title);
+                if (!words.length) return;
+                gsap.from(words, {
+                    duration: 0.85,
+                    y: 26,
+                    opacity: 0,
+                    stagger: 0.08,
+                    ease: 'power3.out',
+                    clearProps: 'transform,opacity',
+                    scrollTrigger: {
+                        trigger: title,
+                        start: 'top 88%',
+                        once: true
+                    }
+                });
+            });
+
+            // Manifesto / About & Footer smooth landing entrances
+            gsap.from('#about .glass-panel', {
+                duration: 1.05,
+                y: 36,
+                scale: 0.985,
+                opacity: 0,
+                ease: 'power3.out',
+                clearProps: 'transform,opacity',
+                scrollTrigger: { trigger: '#about', start: 'top 86%', once: true }
+            });
+            gsap.from(['#about .about-text', '#about .info-item', '#about [style*="monospace"]'], {
+                duration: 0.85,
+                y: 20,
+                opacity: 0,
+                stagger: 0.09,
+                ease: 'power3.out',
+                clearProps: 'transform,opacity',
+                scrollTrigger: { trigger: '#about', start: 'top 82%', once: true }
+            });
+            gsap.from('footer', {
+                duration: 0.85,
+                y: 24,
+                opacity: 0,
+                ease: 'power3.out',
+                clearProps: 'transform,opacity',
+                scrollTrigger: { trigger: 'footer', start: 'top 95%', once: true }
+            });
+
+            // 3. CARD ANIMATIONS: Multi-directional curved landing trajectories + natural settling
+            const isMobile = window.innerWidth < 768;
+            const dx = isMobile ? window.innerWidth * 0.45 : Math.min(window.innerWidth * 0.36, 440);
+            const dy = isMobile ? window.innerHeight * 0.24 : Math.min(window.innerHeight * 0.28, 250);
+            const dz = isMobile ? 110 : 190;
+
+            // 8 directions + curved mid-air arc offsets (arcX, arcY) so cards glide on smooth curves
+            const landingPaths = [
+                { x: -dx,        y: -dy * 0.7, z: dz,       rx: 26,  ry: -22, rz: -16, arcX: -dx * 0.22, arcY: -dy * 0.42, settleRz: 1.4  },
+                { x: dx,         y: -dy * 0.7, z: dz,       rx: 24,  ry: 22,  rz: 15,  arcX: dx * 0.22,  arcY: -dy * 0.42, settleRz: -1.3 },
+                { x: -dx * 1.05, y: 0,         z: dz * 0.8, rx: 12,  ry: -26, rz: -12, arcX: -dx * 0.28, arcY: -36,        settleRz: 1.1  },
+                { x: dx * 1.05,  y: 0,         z: dz * 0.8, rx: 12,  ry: 26,  rz: 12,  arcX: dx * 0.28,  arcY: -36,        settleRz: -1.1 },
+                { x: 0,          y: -dy,       z: dz * 1.0, rx: 32,  ry: 6,   rz: -8,  arcX: -32,        arcY: -dy * 0.35, settleRz: 0.9  },
+                { x: 0,          y: dy * 0.85, z: dz * 0.7, rx: -28, ry: -6,  rz: 9,   arcX: 32,         arcY: dy * 0.28,  settleRz: -0.9 },
+                { x: -dx * 0.85, y: dy * 0.7,  z: dz * 0.85,rx: -22, ry: -20, rz: 14,  arcX: -dx * 0.2,  arcY: dy * 0.35,  settleRz: -1.3 },
+                { x: dx * 0.85,  y: dy * 0.7,  z: dz * 0.85,rx: -22, ry: 20,  rz: -14, arcX: dx * 0.2,   arcY: dy * 0.35,  settleRz: 1.3  }
             ];
 
             cards.forEach((card, i) => {
-                const origin = paperOrigins[i % paperOrigins.length];
+                const p = landingPaths[i % landingPaths.length];
                 gsap.set(card, {
                     transformPerspective: 1400,
-                    x: origin.x,
-                    y: origin.y,
-                    z: origin.z,
-                    rotationX: origin.rx,
-                    rotationY: origin.ry,
-                    rotationZ: origin.rz,
-                    scale: 1.16,
+                    x: p.x,
+                    y: p.y,
+                    z: p.z,
+                    rotationX: p.rx,
+                    rotationY: p.ry,
+                    rotationZ: p.rz,
+                    scale: 1.12,
                     opacity: 0,
-                    filter: 'blur(2.5px)',
-                    boxShadow: '0 40px 80px rgba(0, 0, 0, 0.78), 0 0 28px rgba(0, 255, 255, 0.25)'
+                    filter: 'blur(2px)',
+                    boxShadow: '0 32px 70px rgba(0, 0, 0, 0.72), 0 0 22px rgba(0, 255, 255, 0.22)'
                 });
-                card.dataset.settleRz = origin.settleRz;
+                card.dataset.pathIndex = i % landingPaths.length;
             });
 
             ScrollTrigger.batch(cards, {
@@ -1401,9 +1376,9 @@
                 once: true,
                 onEnter: (batch) => {
                     batch.forEach((card, idx) => {
-                        const settleRz = parseFloat(card.dataset.settleRz || '1.5');
+                        const p = landingPaths[parseInt(card.dataset.pathIndex || '0', 10)];
                         const tl = gsap.timeline({
-                            delay: idx * 0.09,
+                            delay: idx * 0.085,
                             onComplete: () => {
                                 gsap.set(card, { clearProps: 'transform,filter,boxShadow,opacity,willChange' });
                                 card.style.setProperty('--pulse-delay', `${(idx % 4) * 0.5}s`);
@@ -1411,24 +1386,37 @@
                             }
                         });
 
-                        // Phase 1: Rapid toss with natural air deceleration + blur clearing
+                        // Curved approach arc: fast initial momentum curving smoothly toward the landing zone
                         tl.to(card, {
-                            duration: 0.72,
-                            x: 0,
-                            y: -4,
-                            z: 10,
-                            rotationX: -2.5,
-                            rotationY: 1.5,
-                            rotationZ: settleRz,
-                            scale: 1.015,
+                            duration: 0.42,
+                            x: p.arcX,
+                            y: p.arcY,
+                            z: p.z * 0.32,
+                            rotationX: p.rx * 0.3,
+                            rotationY: p.ry * 0.3,
+                            rotationZ: p.rz * 0.35,
+                            scale: 1.05,
                             opacity: 1,
+                            filter: 'blur(0.6px)',
+                            ease: 'sine.out'
+                        })
+                        // Controlled deceleration & flare right above target position
+                        .to(card, {
+                            duration: 0.48,
+                            x: 0,
+                            y: -3,
+                            z: 8,
+                            rotationX: -1.8,
+                            rotationY: 1,
+                            rotationZ: p.settleRz,
+                            scale: 1.01,
                             filter: 'blur(0px)',
-                            boxShadow: '0 18px 40px rgba(0, 0, 0, 0.55), 0 0 18px rgba(0, 255, 255, 0.22)',
+                            boxShadow: '0 16px 36px rgba(0, 0, 0, 0.5), 0 0 16px rgba(0, 255, 255, 0.18)',
                             ease: 'power3.out'
                         })
-                        // Phase 2: Touchdown bounce, settling & rotation correction onto exact layout position
+                        // Gentle touchdown & natural settling (no artificial bounce)
                         .to(card, {
-                            duration: 0.36,
+                            duration: 0.34,
                             y: 0,
                             z: 0,
                             rotationX: 0,
@@ -1436,7 +1424,7 @@
                             rotationZ: 0,
                             scale: 1,
                             boxShadow: '0 12px 30px rgba(0, 0, 0, 0.45), 0 0 10px rgba(0, 255, 255, 0.1)',
-                            ease: 'back.out(2.2)'
+                            ease: 'power2.out'
                         });
                     });
                 }
@@ -1476,417 +1464,6 @@
                 });
             }
         }, 3000);
-    </script>
-
-    <script type="module">
-        import * as THREE from 'three';
-
-        const introOverlay = document.getElementById('intro-overlay');
-        if (introOverlay && document.body.classList.contains('intro-active')) {
-            const introCanvas = document.getElementById('intro-canvas');
-            const telemetryEl = document.getElementById('introTelemetry');
-            const skipBtn = document.getElementById('skipIntroBtn');
-            const soundBtn = document.getElementById('introSoundBtn');
-
-            // Subtle optional Web Audio jet ambience
-            let audioCtx = null;
-            let gainNode = null;
-            let soundOn = false;
-            soundBtn?.addEventListener('click', () => {
-                if (!soundOn) {
-                    const AudioContext = window.AudioContext || window.webkitAudioContext;
-                    if (!AudioContext) return;
-                    audioCtx = new AudioContext();
-                    const bufferSize = audioCtx.sampleRate * 2;
-                    const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-                    const output = noiseBuffer.getChannelData(0);
-                    for (let i = 0; i < bufferSize; i++) output[i] = Math.random() * 2 - 1;
-                    const whiteNoise = audioCtx.createBufferSource();
-                    whiteNoise.buffer = noiseBuffer;
-                    whiteNoise.loop = true;
-
-                    const filter = audioCtx.createBiquadFilter();
-                    filter.type = 'lowpass';
-                    filter.frequency.value = 320;
-
-                    gainNode = audioCtx.createGain();
-                    gainNode.gain.setValueAtTime(0.01, audioCtx.currentTime);
-                    gainNode.gain.exponentialRampToValueAtTime(0.09, audioCtx.currentTime + 1.2);
-
-                    whiteNoise.connect(filter);
-                    filter.connect(gainNode);
-                    gainNode.connect(audioCtx.destination);
-                    whiteNoise.start();
-                    soundOn = true;
-                    soundBtn.innerHTML = '<i class="fas fa-volume-up"></i> SOUND ON';
-                } else if (gainNode && audioCtx) {
-                    gainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.3);
-                    soundOn = false;
-                    soundBtn.innerHTML = '<i class="fas fa-volume-mute"></i> SOUND';
-                }
-            });
-
-            // Three.js Cinematic Landing Scene
-            const scene = new THREE.Scene();
-            scene.background = new THREE.Color(0x03050d);
-            scene.fog = new THREE.FogExp2(0x03050d, 0.011);
-
-            const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 400);
-            camera.position.set(6, 3.2, 22);
-
-            const renderer = new THREE.WebGLRenderer({ canvas: introCanvas, antialias: true, powerPreference: 'high-performance' });
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-            renderer.setSize(window.innerWidth, window.innerHeight);
-
-            // Atmospheric Lighting
-            scene.add(new THREE.AmbientLight(0x1a2644, 1.3));
-            const moonLight = new THREE.DirectionalLight(0x88ccff, 1.5);
-            moonLight.position.set(18, 30, 12);
-            scene.add(moonLight);
-
-            const rimLight = new THREE.DirectionalLight(0xff33cc, 0.9);
-            rimLight.position.set(-20, 10, -30);
-            scene.add(rimLight);
-
-            const horizonGlow = new THREE.PointLight(0x00ffff, 2.2, 160);
-            horizonGlow.position.set(0, 4, -95);
-            scene.add(horizonGlow);
-
-            // Starfield
-            const starCount = 900;
-            const starPos = new Float32Array(starCount * 3);
-            for (let i = 0; i < starCount; i++) {
-                starPos[i * 3] = (Math.random() - 0.5) * 260;
-                starPos[i * 3 + 1] = Math.random() * 90 + 4;
-                starPos[i * 3 + 2] = (Math.random() - 0.5) * 260 - 40;
-            }
-            const starGeo = new THREE.BufferGeometry();
-            starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
-            scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0x99ddff, size: 0.22, transparent: true, opacity: 0.75 })));
-
-            // Visually Integrated Runway
-            const runwayGroup = new THREE.Group();
-            scene.add(runwayGroup);
-
-            const runwayMat = new THREE.MeshStandardMaterial({ color: 0x090d16, roughness: 0.35, metalness: 0.65 });
-            const runwaySurface = new THREE.Mesh(new THREE.PlaneGeometry(14, 240), runwayMat);
-            runwaySurface.rotation.x = -Math.PI / 2;
-            runwaySurface.position.set(0, 0, -80);
-            runwayGroup.add(runwaySurface);
-
-            // Ground subtle grid outside runway
-            const groundGrid = new THREE.GridHelper(240, 60, 0x005577, 0x0a1426);
-            groundGrid.position.set(0, -0.02, -80);
-            groundGrid.material.transparent = true;
-            groundGrid.material.opacity = 0.28;
-            runwayGroup.add(groundGrid);
-
-            // Dashed centerline markings
-            const dashGeo = new THREE.PlaneGeometry(0.28, 3.5);
-            const dashMat = new THREE.MeshBasicMaterial({ color: 0x00ffff, transparent: true, opacity: 0.75 });
-            for (let z = 30; z >= -190; z -= 8) {
-                const dash = new THREE.Mesh(dashGeo, dashMat);
-                dash.rotation.x = -Math.PI / 2;
-                dash.position.set(0, 0.02, z);
-                runwayGroup.add(dash);
-            }
-
-            // Runway edge lights + sequenced approach strobe lights
-            const edgeLightGeo = new THREE.SphereGeometry(0.14, 8, 8);
-            const cyanLightMat = new THREE.MeshBasicMaterial({ color: 0x00ffff });
-            const magentaLightMat = new THREE.MeshBasicMaterial({ color: 0xff44ee });
-            const approachStrobes = [];
-
-            for (let z = 32; z >= -190; z -= 7) {
-                const leftEdge = new THREE.Mesh(edgeLightGeo, z > -10 ? cyanLightMat : magentaLightMat);
-                leftEdge.position.set(-6.6, 0.14, z);
-                runwayGroup.add(leftEdge);
-
-                const rightEdge = new THREE.Mesh(edgeLightGeo, z > -10 ? cyanLightMat : magentaLightMat);
-                rightEdge.position.set(6.6, 0.14, z);
-                runwayGroup.add(rightEdge);
-            }
-
-            for (let i = 0; i < 16; i++) {
-                const sMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.25 });
-                const strobe = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 8), sMat);
-                strobe.position.set(0, 0.18, -185 + i * 10);
-                runwayGroup.add(strobe);
-                approachStrobes.push(strobe);
-            }
-
-            // Procedural 3D Jet Aircraft
-            const aircraft = new THREE.Group();
-            scene.add(aircraft);
-
-            const bodyMat = new THREE.MeshStandardMaterial({ color: 0xdce8ff, roughness: 0.28, metalness: 0.82 });
-            const darkMat = new THREE.MeshStandardMaterial({ color: 0x151d2e, roughness: 0.4, metalness: 0.75 });
-            const accentMat = new THREE.MeshBasicMaterial({ color: 0x00ffff });
-
-            // Fuselage
-            const fuselage = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.42, 6.2, 20), bodyMat);
-            fuselage.rotation.x = Math.PI / 2;
-            aircraft.add(fuselage);
-
-            // Nose cone
-            const nose = new THREE.Mesh(new THREE.ConeGeometry(0.48, 1.8, 20), bodyMat);
-            nose.rotation.x = Math.PI / 2;
-            nose.position.z = 4.0;
-            aircraft.add(nose);
-
-            // Cockpit canopy
-            const cockpit = new THREE.Mesh(
-                new THREE.SphereGeometry(0.38, 16, 12),
-                new THREE.MeshStandardMaterial({ color: 0x00d8ff, emissive: 0x003344, roughness: 0.1, metalness: 0.9 })
-            );
-            cockpit.scale.set(0.9, 0.65, 2.2);
-            cockpit.position.set(0, 0.34, 2.5);
-            aircraft.add(cockpit);
-
-            // Tail cone
-            const tailCone = new THREE.Mesh(new THREE.ConeGeometry(0.42, 1.5, 16), darkMat);
-            tailCone.rotation.x = -Math.PI / 2;
-            tailCone.position.z = -3.85;
-            aircraft.add(tailCone);
-
-            // Swept Main Wings
-            const wingGeo = new THREE.BoxGeometry(8.6, 0.08, 1.5);
-            const leftWing = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.08, 1.35), bodyMat);
-            leftWing.position.set(-2.2, -0.05, 0.1);
-            leftWing.rotation.y = 0.34;
-            leftWing.rotation.z = 0.04;
-            aircraft.add(leftWing);
-
-            const rightWing = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.08, 1.35), bodyMat);
-            rightWing.position.set(2.2, -0.05, 0.1);
-            rightWing.rotation.y = -0.34;
-            rightWing.rotation.z = -0.04;
-            aircraft.add(rightWing);
-
-            // Vertical & Horizontal Tail Stabilizers
-            const vTail = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.45, 1.1), darkMat);
-            vTail.position.set(0, 0.85, -2.7);
-            vTail.rotation.x = -0.35;
-            aircraft.add(vTail);
-
-            const hTail = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.06, 0.75), bodyMat);
-            hTail.position.set(0, 0.18, -2.85);
-            aircraft.add(hTail);
-
-            // Twin Jet Engines + Glowing Exhaust Rings
-            [-1.35, 1.35].forEach(xPos => {
-                const eng = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.2, 1.35, 14), darkMat);
-                eng.rotation.x = Math.PI / 2;
-                eng.position.set(xPos, -0.32, 0.25);
-                aircraft.add(eng);
-
-                const exhaust = new THREE.Mesh(new THREE.RingGeometry(0.08, 0.2, 16), accentMat);
-                exhaust.position.set(xPos, -0.32, -0.44);
-                exhaust.rotation.y = Math.PI;
-                aircraft.add(exhaust);
-            });
-
-            // Landing Gear
-            const gearCoords = [[0, -0.58, 2.7], [-1.1, -0.62, -0.3], [1.1, -0.62, -0.3]];
-            gearCoords.forEach(([gx, gy, gz]) => {
-                const strut = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.55, 8), darkMat);
-                strut.position.set(gx, gy + 0.2, gz);
-                aircraft.add(strut);
-                const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.1, 12), darkMat);
-                wheel.rotation.z = Math.PI / 2;
-                wheel.position.set(gx, gy - 0.08, gz);
-                aircraft.add(wheel);
-            });
-
-            // Navigation & Landing Lights
-            const navPort = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 8), new THREE.MeshBasicMaterial({ color: 0xff2244 }));
-            navPort.position.set(-4.2, 0.02, -0.55);
-            aircraft.add(navPort);
-
-            const navStarboard = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 8), new THREE.MeshBasicMaterial({ color: 0x00ff88 }));
-            navStarboard.position.set(4.2, 0.02, -0.55);
-            aircraft.add(navStarboard);
-
-            const landingBeam = new THREE.SpotLight(0x99f6ff, 4.5, 55, Math.PI / 7, 0.55, 1);
-            landingBeam.position.set(0, -0.3, 3.8);
-            const beamTarget = new THREE.Object3D();
-            beamTarget.position.set(0, -3.5, 22);
-            aircraft.add(beamTarget);
-            landingBeam.target = beamTarget;
-            aircraft.add(landingBeam);
-
-            // Touchdown Dust / Smoke Particles
-            const dustCount = 140;
-            const dustPos = new Float32Array(dustCount * 3);
-            const dustVel = [];
-            for (let i = 0; i < dustCount; i++) {
-                dustPos[i * 3] = (Math.random() - 0.5) * 2.5;
-                dustPos[i * 3 + 1] = 0.15;
-                dustPos[i * 3 + 2] = -14;
-                dustVel.push({
-                    vx: (Math.random() - 0.5) * 0.16,
-                    vy: Math.random() * 0.07 + 0.02,
-                    vz: -(Math.random() * 0.14 + 0.04)
-                });
-            }
-            const dustGeo = new THREE.BufferGeometry();
-            dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
-            const dustMat = new THREE.PointsMaterial({ color: 0x88eeff, size: 0.35, transparent: true, opacity: 0, blending: THREE.AdditiveBlending });
-            const dustPoints = new THREE.Points(dustGeo, dustMat);
-            scene.add(dustPoints);
-            let dustActive = false;
-
-            // Initial aircraft position far in the distance
-            aircraft.position.set(12, 22, -135);
-            aircraft.rotation.set(-0.06, 0.12, -0.22);
-
-            let introRunning = true;
-            let strobeTimer = 0;
-            let cameraShake = 0;
-
-            function renderIntro() {
-                if (!introRunning) return;
-                requestAnimationFrame(renderIntro);
-                strobeTimer += 0.18;
-
-                // Sequenced runway approach "rabbit" strobes
-                const activeIdx = Math.floor(strobeTimer) % approachStrobes.length;
-                approachStrobes.forEach((s, idx) => {
-                    s.material.opacity = idx === activeIdx ? 1.0 : 0.18;
-                });
-
-                if (dustActive) {
-                    const attr = dustGeo.attributes.position;
-                    for (let i = 0; i < dustCount; i++) {
-                        attr.setXYZ(
-                            i,
-                            attr.getX(i) + dustVel[i].vx,
-                            Math.max(0.05, attr.getY(i) + dustVel[i].vy),
-                            attr.getZ(i) + dustVel[i].vz
-                        );
-                        dustVel[i].vy *= 0.96;
-                    }
-                    attr.needsUpdate = true;
-                }
-
-                const lookY = aircraft.position.y * 0.65 + (Math.random() - 0.5) * cameraShake;
-                const lookX = aircraft.position.x * 0.5 + (Math.random() - 0.5) * cameraShake;
-                camera.lookAt(lookX, lookY, aircraft.position.z + 2);
-                renderer.render(scene, camera);
-            }
-            renderIntro();
-
-            const onIntroResize = () => {
-                if (!introRunning) return;
-                camera.aspect = window.innerWidth / window.innerHeight;
-                camera.updateProjectionMatrix();
-                renderer.setSize(window.innerWidth, window.innerHeight);
-            };
-            window.addEventListener('resize', onIntroResize);
-
-            function finishIntro() {
-                if (!introRunning) return;
-                sessionStorage.setItem('cn_intro_played', '1');
-                document.body.classList.remove('intro-active');
-
-                if (gainNode && audioCtx) {
-                    gainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.4);
-                }
-
-                gsap.to(introOverlay, {
-                    duration: 0.85,
-                    opacity: 0,
-                    scale: 1.04,
-                    ease: 'power2.inOut',
-                    onComplete: () => {
-                        introRunning = false;
-                        window.removeEventListener('resize', onIntroResize);
-                        renderer.dispose();
-                        introOverlay.remove();
-                        if (audioCtx) audioCtx.close().catch(() => {});
-                        if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
-                    }
-                });
-            }
-
-            skipBtn?.addEventListener('click', () => {
-                masterTl.kill();
-                finishIntro();
-            });
-
-            // Master 4-Act Cinematic Landing Timeline
-            const masterTl = gsap.timeline();
-
-            // Act 1: HUD Typography & Distant Approach
-            masterTl
-                .to('#introKicker', { duration: 0.7, opacity: 1, ease: 'power2.out' }, 0.15)
-                .to('#introTitle', { duration: 0.9, opacity: 1, y: 0, ease: 'power3.out' }, 0.3)
-                .to('#introSub', { duration: 0.7, opacity: 1, ease: 'power2.out' }, 0.55)
-                .to(aircraft.position, {
-                    duration: 2.3,
-                    x: 0,
-                    y: 1.45,
-                    z: -24,
-                    ease: 'power2.inOut',
-                    onUpdate: () => {
-                        if (!telemetryEl) return;
-                        const alt = Math.max(0, Math.round((aircraft.position.y - 0.85) * 55));
-                        const spd = Math.round(148 - (1 - Math.min(1, Math.abs(aircraft.position.z) / 135)) * 22);
-                        telemetryEl.textContent = `ALT ${alt} FT · SPD ${spd} KTS`;
-                    }
-                }, 0)
-                .to(aircraft.rotation, {
-                    duration: 2.3,
-                    x: 0.08, // Nose-up flare
-                    y: 0,
-                    z: 0,
-                    ease: 'power2.inOut'
-                }, 0)
-                .to(camera.position, {
-                    duration: 2.3,
-                    x: 4.5,
-                    y: 2.0,
-                    z: 14,
-                    ease: 'power2.inOut'
-                }, 0)
-
-                // Act 2: Smooth Touchdown + Suspension & Dust Burst
-                .to(aircraft.position, {
-                    duration: 0.75,
-                    y: 0.78,
-                    z: -8,
-                    ease: 'power2.out',
-                    onStart: () => {
-                        dustActive = true;
-                        cameraShake = 0.12;
-                        if (telemetryEl) telemetryEl.textContent = 'TOUCHDOWN · RWY 01';
-                    }
-                }, 2.3)
-                .to(dustMat, { duration: 0.35, opacity: 0.75, ease: 'power2.out' }, 2.35)
-                .to(aircraft.rotation, { duration: 0.55, x: 0, ease: 'power2.out' }, 2.5)
-                .to({}, { duration: 0.5, onUpdate: () => { cameraShake *= 0.88; } }, 2.35)
-
-                // Act 3: High-Speed Rollout & Website Reveal
-                .to(aircraft.position, {
-                    duration: 1.15,
-                    z: 24,
-                    ease: 'power2.in'
-                }, 3.05)
-                .to(camera.position, {
-                    duration: 1.15,
-                    x: 1.2,
-                    y: 1.4,
-                    z: 9,
-                    ease: 'power2.in'
-                }, 3.05)
-                .to(['#introKicker', '#introTitle', '#introSub', '#introTelemetry'], {
-                    duration: 0.55,
-                    opacity: 0,
-                    y: -14,
-                    ease: 'power2.in'
-                }, 3.35)
-                .add(() => finishIntro(), 3.95);
-        }
     </script>
 </body>
 </html>
